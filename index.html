@@ -1,0 +1,1205 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CRISP & SMASH | Las mejores Smash Burgers</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    colors: {
+                        brand: {
+                            black: '#0F0F0F',
+                            dark: '#1A1A1A',
+                            gray: '#2D2D2D',
+                            yellow: '#FFC72C',
+                            orange: '#F55C14',
+                            orangeHover: '#D44B0D',
+                            light: '#F4F4F4'
+                        }
+                    },
+                    fontFamily: {
+                        sans: ['Poppins', 'sans-serif'],
+                    }
+                }
+            }
+        }
+    </script>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700;800;900&display=swap" rel="stylesheet">
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            font-family: 'Poppins', sans-serif;
+            background-color: #0F0F0F;
+            color: #F4F4F4;
+        }
+        /* Custom Scrollbar */
+        ::-webkit-scrollbar {
+            width: 8px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #1A1A1A;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: #F55C14;
+            border-radius: 4px;
+        }
+        ::-webkit-scrollbar-thumb:hover {
+            background: #FFC72C;
+        }
+    </style>
+</head>
+<body class="overflow-x-hidden">
+
+    <!-- HEADER / NAVIGATION -->
+    <header class="fixed top-0 left-0 right-0 z-50 bg-brand-black/95 backdrop-blur-md border-b border-brand-gray/50 transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <!-- Logo -->
+            <a href="#inicio" class="flex items-center gap-2 group">
+                <div class="bg-brand-orange text-brand-black p-2 rounded-lg font-black text-xl flex items-center justify-center transform group-hover:rotate-12 transition-transform">
+                    <i class="fa-solid fa-burger"></i>
+                </div>
+                <span class="text-2xl font-black tracking-wider text-brand-light group-hover:text-brand-orange transition-colors">
+                    CRISP<span class="text-brand-yellow">&</span>SMASH
+                </span>
+            </a>
+
+            <!-- Desktop Nav Links -->
+            <nav class="hidden md:flex items-center gap-8 text-sm font-semibold tracking-wide">
+                <a href="#inicio" class="hover:text-brand-orange transition-colors">Inicio</a>
+                <a href="#metodo" class="hover:text-brand-orange transition-colors">El Secreto</a>
+                <a href="#menu" class="hover:text-brand-orange transition-colors">Menú</a>
+                <a href="#combos" class="hover:text-brand-orange transition-colors">Combos</a>
+                <a href="#creador" class="hover:text-brand-yellow transition-colors flex items-center gap-1">
+                    <i class="fa-solid fa-wand-magic-sparkles text-brand-yellow"></i> Crea tu Smash
+                </a>
+            </nav>
+
+            <!-- Action Buttons -->
+            <div class="flex items-center gap-4">
+                <button onclick="toggleCart()" class="relative p-2 text-brand-light hover:text-brand-yellow transition-colors focus:outline-none">
+                    <i class="fa-solid fa-shopping-cart text-2xl"></i>
+                    <span id="cart-count" class="absolute -top-1 -right-1 bg-brand-orange text-brand-light text-xs font-bold rounded-full w-5 h-5 flex items-center justify-center animate-bounce">0</span>
+                </button>
+                <a href="#menu" class="hidden sm:inline-block bg-brand-orange hover:bg-brand-orangeHover text-brand-light font-bold px-5 py-2.5 rounded-full transition-all transform hover:scale-105 shadow-lg shadow-brand-orange/20">
+                    Pedir Ahora
+                </a>
+                <!-- Mobile Menu Button -->
+                <button id="mobile-menu-btn" class="md:hidden p-2 text-brand-light focus:outline-none">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </header>
+
+    <!-- MOBILE NAVIGATION MENU -->
+    <div id="mobile-menu" class="fixed inset-0 z-40 bg-brand-black/95 transform translate-x-full transition-transform duration-300 md:hidden flex flex-col justify-center items-center gap-8">
+        <button id="mobile-menu-close" class="absolute top-6 right-6 text-brand-light hover:text-brand-orange transition-colors">
+            <i class="fa-solid fa-xmark text-3xl"></i>
+        </button>
+        <a href="#inicio" onclick="closeMobileMenu()" class="text-2xl font-bold hover:text-brand-orange transition-colors">Inicio</a>
+        <a href="#metodo" onclick="closeMobileMenu()" class="text-2xl font-bold hover:text-brand-orange transition-colors">El Secreto</a>
+        <a href="#menu" onclick="closeMobileMenu()" class="text-2xl font-bold hover:text-brand-orange transition-colors">Menú</a>
+        <a href="#combos" onclick="closeMobileMenu()" class="text-2xl font-bold hover:text-brand-orange transition-colors">Combos</a>
+        <a href="#creador" onclick="closeMobileMenu()" class="text-2xl font-bold text-brand-yellow flex items-center gap-2">
+            <i class="fa-solid fa-wand-magic-sparkles"></i> Crea tu Smash
+        </a>
+        <a href="#menu" onclick="closeMobileMenu()" class="bg-brand-orange text-brand-light font-bold px-8 py-3 rounded-full text-lg mt-4">
+            Pedir Ahora
+        </a>
+    </div>
+
+    <!-- HERO SECTION -->
+    <section id="inicio" class="relative min-h-screen flex items-center pt-24 pb-12 overflow-hidden">
+        <!-- Background accents -->
+        <div class="absolute top-1/4 -left-32 w-96 h-96 bg-brand-orange/10 rounded-full blur-3xl"></div>
+        <div class="absolute bottom-1/4 -right-32 w-96 h-96 bg-brand-yellow/10 rounded-full blur-3xl"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10 w-full">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                
+                <!-- Hero Left: Text Content -->
+                <div class="space-y-6 text-center lg:text-left">
+                    <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-brand-gray text-brand-yellow border border-brand-yellow/30 text-xs sm:text-sm font-semibold tracking-wider uppercase animate-pulse">
+                        <i class="fa-solid fa-fire-flame-curved"></i> El templo de la Smash Burger original
+                    </span>
+                    <h1 class="text-4xl sm:text-6xl lg:text-7xl font-extrabold text-brand-light leading-none">
+                        CRUJIENTES <br>
+                        <span class="text-brand-orange block lg:inline">BORDES.</span> <br class="hidden lg:block">
+                        JUGOSO <span class="text-brand-yellow">SABOR.</span>
+                    </h1>
+                    <p class="text-base sm:text-lg text-gray-400 max-w-xl mx-auto lg:mx-0">
+                        No somos una hamburguesa común. Dominamos el arte del verdadero aplastado (smash) para caramelizar la carne, fijando jugos y creando un borde crujiente de locura. ¡Una mordida y lo entenderás!
+                    </p>
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#menu" class="bg-brand-orange hover:bg-brand-orangeHover text-brand-light font-bold px-8 py-4 rounded-xl text-center transition-all transform hover:scale-105 shadow-xl shadow-brand-orange/30">
+                            Explorar Menú <i class="fa-solid fa-arrow-right ml-2"></i>
+                        </a>
+                        <a href="#creador" class="bg-brand-gray hover:bg-brand-gray/80 text-brand-light font-bold px-8 py-4 rounded-xl text-center border border-brand-gray transition-all flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-wand-magic-sparkles text-brand-yellow"></i> Crea tu Smash a Medida
+                        </a>
+                    </div>
+                    
+                    <!-- Quick Stats -->
+                    <div class="grid grid-cols-3 gap-4 pt-6 max-w-md mx-auto lg:mx-0 border-t border-brand-gray/50">
+                        <div>
+                            <p class="text-3xl font-black text-brand-yellow">100%</p>
+                            <p class="text-xs text-gray-400 uppercase">Ternera Angus</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-black text-brand-orange">45s</p>
+                            <p class="text-xs text-gray-400 uppercase">Smashed de Precisión</p>
+                        </div>
+                        <div>
+                            <p class="text-3xl font-black text-brand-light">+20k</p>
+                            <p class="text-xs text-gray-400 uppercase">Smashes Vendidos</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Hero Right: Image Showcase -->
+                <div class="relative flex justify-center items-center">
+                    <!-- Rotating Glowing Ring in Background -->
+                    <div class="absolute inset-0 max-w-[450px] aspect-square mx-auto rounded-full border-4 border-dashed border-brand-orange/20 animate-[spin_60s_linear_infinite]"></div>
+                    <div class="absolute inset-4 max-w-[410px] aspect-square mx-auto rounded-full bg-gradient-to-tr from-brand-orange/20 to-brand-yellow/10 blur-xl"></div>
+                    
+                    <div class="relative max-w-md sm:max-w-lg">
+                        <img 
+                            src="https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=800&q=80" 
+                            alt="Smash Burger Premium" 
+                            class="rounded-3xl shadow-2xl relative z-10 border-2 border-brand-orange/30 transform -rotate-2 hover:rotate-0 transition-transform duration-500 hover:scale-[1.02]"
+                            onerror="this.src='https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=800&q=80'"
+                        >
+                        <!-- Badge -->
+                        <div class="absolute -bottom-5 -right-5 z-20 bg-brand-yellow text-brand-black font-black p-4 rounded-2xl shadow-xl transform rotate-6 animate-pulse">
+                            <p class="text-xs uppercase tracking-widest text-center">¡La Más Vendida!</p>
+                            <p class="text-xl">LA CLÁSICA SMASH</p>
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- THE SMASH METHOD / SCIENCE SECTION -->
+    <section id="metodo" class="py-20 bg-brand-dark relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-bold uppercase tracking-widest text-sm">¿Por qué somos diferentes?</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2 text-brand-light">LA CIENCIA DE LA SMASH BURGER</h2>
+                <div class="w-24 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-400 mt-4">
+                    No solo cocinamos carne, aplicamos física y química térmica. El verdadero smash consiste en golpear la carne contra una plancha de acero hirviendo con extrema fuerza durante los primeros 10 segundos.
+                </p>
+            </div>
+
+            <!-- Features Grid -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Card 1 -->
+                <div class="bg-brand-black p-8 rounded-2xl border border-brand-gray hover:border-brand-orange/50 transition-all group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-orange/10 text-brand-orange rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-brand-light transition-all">
+                        <i class="fa-solid fa-compress"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-light">El Smasheado Extremo</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Aplastamos una bola de 100g de ternera Angus fresca sobre una plancha a 230°C. Esto rompe las fibras y bloquea instantáneamente el sabor en la base.
+                    </p>
+                </div>
+                <!-- Card 2 -->
+                <div class="bg-brand-black p-8 rounded-2xl border border-brand-gray hover:border-brand-yellow/50 transition-all group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-yellow/10 text-brand-yellow rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-yellow group-hover:text-brand-black transition-all">
+                        <i class="fa-solid fa-fire"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-light">Reacción Maillard perfecta</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Ese borde ultra crujiente de encaje no es quemado, es caramelización pura de proteínas. Ahí es donde reside la máxima concentración de sabor (umami).
+                    </p>
+                </div>
+                <!-- Card 3 -->
+                <div class="bg-brand-black p-8 rounded-2xl border border-brand-gray hover:border-brand-orange/50 transition-all group hover:-translate-y-2">
+                    <div class="w-14 h-14 bg-brand-orange/10 text-brand-orange rounded-xl flex items-center justify-center text-2xl mb-6 group-hover:bg-brand-orange group-hover:text-brand-light transition-all">
+                        <i class="fa-solid fa-droplet"></i>
+                    </div>
+                    <h3 class="text-xl font-bold mb-3 text-brand-light">Interior Súper Jugoso</h3>
+                    <p class="text-gray-400 text-sm leading-relaxed">
+                        Al sellar la carne en segundos, evitamos que los jugos naturales se escapen hacia arriba, asegurando un centro increíblemente tierno y húmedo.
+                    </p>
+                </div>
+            </div>
+
+            <!-- Fun Interactive Method Visualizer -->
+            <div class="mt-16 bg-brand-black rounded-3xl p-8 border border-brand-gray flex flex-col lg:flex-row items-center gap-8">
+                <div class="lg:w-1/2 space-y-6">
+                    <h3 class="text-2xl sm:text-3xl font-bold text-brand-light">¿Quieres ver cómo funciona en la plancha?</h3>
+                    <p class="text-gray-400 text-sm sm:text-base">
+                        Haz clic en el botón para simular el golpe de la prensa smash sobre nuestra carne. Observa cómo cambia la estructura y el sabor en tiempo real.
+                    </p>
+                    <button onclick="simulateSmash()" class="bg-brand-yellow hover:bg-brand-yellow/90 text-brand-black font-extrabold px-6 py-3 rounded-xl flex items-center gap-2 transition-all">
+                        <i class="fa-solid fa-hammer"></i> ¡HACER SMASH!
+                    </button>
+                </div>
+                <div class="lg:w-1/2 w-full flex justify-center items-center h-48 bg-brand-dark rounded-2xl relative overflow-hidden border border-brand-gray">
+                    <!-- Heat waves animation -->
+                    <div class="absolute bottom-0 inset-x-0 h-4 bg-gradient-to-t from-red-600/30 to-transparent"></div>
+                    <!-- Plancha base -->
+                    <div class="absolute bottom-0 inset-x-0 h-2 bg-zinc-800"></div>
+                    
+                    <!-- Burger Meat Element -->
+                    <div id="interactive-meat" class="w-32 h-32 bg-amber-950 rounded-full border-4 border-amber-900 transition-all duration-300 flex items-center justify-center relative z-10 shadow-2xl">
+                        <span id="meat-text" class="text-brand-light font-black text-xs text-center px-2">Carne Fresca Angus (Bola)</span>
+                    </div>
+
+                    <!-- Press tool overlay (invisible initially) -->
+                    <div id="smash-press" class="absolute -top-32 inset-x-0 mx-auto w-32 h-16 bg-zinc-600 border-b-8 border-zinc-500 rounded-t-xl transition-all duration-300 flex items-center justify-center opacity-0 z-20">
+                        <i class="fa-solid fa-weight-hanging text-brand-light text-2xl"></i>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- BURGER MENU SECTION -->
+    <section id="menu" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-yellow font-bold uppercase tracking-widest text-sm">De la plancha a tu mesa</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2 text-brand-light">NUESTRAS LEYENDAS INDIVIDUALES</h2>
+                <div class="w-24 h-1.5 bg-brand-yellow mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <!-- Burger Grid -->
+            <div id="burgers-container" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-8">
+                <!-- Dynamically filled with JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- COMBOS SECTION (PROMOTIONS) -->
+    <section id="combos" class="py-20 bg-brand-dark relative">
+        <!-- SVG background accent -->
+        <div class="absolute inset-0 opacity-5 pointer-events-none">
+            <svg class="w-full h-full" xmlns="http://www.w3.org/2000/svg">
+                <defs>
+                    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+                        <path d="M 40 0 L 0 0 0 40" fill="none" stroke="white" stroke-width="1"/>
+                    </pattern>
+                </defs>
+                <rect width="100%" height="100%" fill="url(#grid)" />
+            </svg>
+        </div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-bold uppercase tracking-widest text-sm">Ahorra en grande</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2 text-brand-light">LOS COMBOS DE COMBOS</h2>
+                <div class="w-24 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+                <p class="text-gray-400 mt-4">Todos nuestros combos incluyen papas fritas rústicas crujientes y bebida helada.</p>
+            </div>
+
+            <!-- Combos Grid -->
+            <div id="combos-container" class="grid grid-cols-1 lg:grid-cols-3 gap-8">
+                <!-- Dynamically filled with JS -->
+            </div>
+        </div>
+    </section>
+
+    <!-- INTERACTIVE SMASH BURGER BUILDER -->
+    <section id="creador" class="py-20 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="bg-brand-dark rounded-3xl border border-brand-gray p-8 lg:p-12 shadow-2xl relative overflow-hidden">
+                <div class="absolute -top-10 -right-10 w-40 h-40 bg-brand-yellow/10 rounded-full blur-2xl"></div>
+                
+                <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-center">
+                    <!-- Builder Options (Left) -->
+                    <div class="space-y-6">
+                        <div>
+                            <span class="text-brand-yellow font-extrabold text-sm uppercase tracking-wider block mb-1">¡Laboratorio de Sabor!</span>
+                            <h2 class="text-3xl sm:text-4xl font-black text-brand-light leading-none">DISEÑA TU PROPIA SMASH</h2>
+                            <p class="text-gray-400 mt-2 text-sm">Personaliza cada ingrediente y mira cómo cambia la estructura y el precio al instante.</p>
+                        </div>
+
+                        <!-- Patties count selector -->
+                        <div>
+                            <label class="block text-brand-light font-bold mb-2 text-sm">1. Número de Carnes Angus (Smashed):</label>
+                            <div class="flex gap-4">
+                                <button onclick="setBuilderPatties(1)" id="patty-1" class="builder-patty-btn flex-1 py-3 px-4 rounded-xl font-bold border-2 transition-all text-center border-brand-orange bg-brand-orange text-brand-light">
+                                    Simple (100g)
+                                </button>
+                                <button onclick="setBuilderPatties(2)" id="patty-2" class="builder-patty-btn flex-1 py-3 px-4 rounded-xl font-bold border-2 transition-all text-center border-brand-gray text-gray-400 hover:border-brand-yellow">
+                                    Doble (200g)
+                                </button>
+                                <button onclick="setBuilderPatties(3)" id="patty-3" class="builder-patty-btn flex-1 py-3 px-4 rounded-xl font-bold border-2 transition-all text-center border-brand-gray text-gray-400 hover:border-brand-yellow">
+                                    Triple (300g)
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Cheese selector -->
+                        <div>
+                            <label class="block text-brand-light font-bold mb-2 text-sm">2. Selección de Queso:</label>
+                            <div class="grid grid-cols-3 gap-2">
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-yellow transition-all">
+                                    <input type="radio" name="builder-cheese" value="cheddar" checked class="accent-brand-yellow h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Cheddar</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-yellow transition-all">
+                                    <input type="radio" name="builder-cheese" value="provolone" class="accent-brand-yellow h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Provolone</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-yellow transition-all">
+                                    <input type="radio" name="builder-cheese" value="none" class="accent-brand-yellow h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Sin Queso</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Toppings checkboxes -->
+                        <div>
+                            <label class="block text-brand-light font-bold mb-2 text-sm">3. Agrega Sabor Extra (Toppings):</label>
+                            <div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-orange transition-all">
+                                    <input type="checkbox" id="top-bacon" class="accent-brand-orange h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Tocino Crujiente (+$1.5)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-orange transition-all">
+                                    <input type="checkbox" id="top-onion" class="accent-brand-orange h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Cebolla Grill (+$0.5)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-orange transition-all">
+                                    <input type="checkbox" id="top-pickles" class="accent-brand-orange h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Pepinillos (+$0.5)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-orange transition-all">
+                                    <input type="checkbox" id="top-jalapeno" class="accent-brand-orange h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light">Jalapeños (+$0.7)</span>
+                                </label>
+                                <label class="flex items-center gap-2 p-3 rounded-xl bg-brand-black border border-brand-gray cursor-pointer hover:border-brand-orange transition-all">
+                                    <input type="checkbox" id="top-egg" class="accent-brand-orange h-4 w-4" onchange="updateBuilderVisuals()">
+                                    <span class="text-xs font-semibold text-brand-light font-medium">Huevo Frito (+$1.0)</span>
+                                </label>
+                            </div>
+                        </div>
+
+                        <!-- Price & Action -->
+                        <div class="pt-6 border-t border-brand-gray flex items-center justify-between">
+                            <div>
+                                <span class="text-xs uppercase text-gray-400">Total estimado</span>
+                                <div class="text-3xl font-black text-brand-yellow">$<span id="builder-price">7.99</span></div>
+                            </div>
+                            <button onclick="addBuilderBurgerToCart()" class="bg-brand-orange hover:bg-brand-orangeHover text-brand-light font-black px-8 py-4 rounded-xl flex items-center gap-2 transition-transform transform hover:scale-105 shadow-xl shadow-brand-orange/20">
+                                <i class="fa-solid fa-cart-plus"></i> Añadir a mi Pedido
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Builder Visual Preview (Right) -->
+                    <div class="bg-brand-black/40 rounded-2xl p-6 border border-brand-gray/50 flex flex-col items-center justify-center min-h-[400px] relative">
+                        <div class="absolute top-4 left-4 text-xs font-semibold text-brand-yellow bg-brand-yellow/10 px-2 py-1 rounded border border-brand-yellow/20">
+                            Previsualización 3D Virtual
+                        </div>
+
+                        <!-- Visual Burger Stack -->
+                        <div class="w-full flex flex-col items-center justify-center space-y-[-18px] transform hover:scale-105 transition-transform duration-300 py-10">
+                            <!-- Top Bun -->
+                            <div class="w-48 h-12 bg-amber-600 rounded-t-full border-b-4 border-amber-700 flex items-center justify-center text-amber-900 font-extrabold text-[10px] tracking-widest shadow-lg relative z-40">
+                                <div class="absolute top-1 flex gap-2 justify-center w-full">
+                                    <div class="w-1 h-1 bg-amber-100 rounded-full"></div>
+                                    <div class="w-1 h-1 bg-amber-100 rounded-full"></div>
+                                    <div class="w-1 h-1 bg-amber-100 rounded-full"></div>
+                                    <div class="w-1 h-1 bg-amber-100 rounded-full"></div>
+                                </div>
+                                PAN BRIOCHE SUPERIOR
+                            </div>
+
+                            <!-- Sauce layer -->
+                            <div class="w-44 h-2 bg-yellow-500 rounded-full blur-[1px] relative z-30 flex items-center justify-center text-[8px] text-brand-black font-extrabold">SALSA ESPECIAL</div>
+
+                            <!-- Extras layers (Dynamic rendering) -->
+                            <div id="visual-egg" class="hidden w-46 h-4 bg-yellow-100 border-2 border-yellow-300 rounded-full relative z-25 flex items-center justify-center text-[8px] text-brand-black font-bold">HUEVO FRITO</div>
+                            <div id="visual-jalapeno" class="hidden w-44 h-3 bg-green-700 rounded-full relative z-24 flex items-center justify-center text-[8px] text-brand-light font-bold">JALAPEÑOS</div>
+                            <div id="visual-pickles" class="hidden w-42 h-3 bg-green-900 rounded-full relative z-23 flex items-center justify-center text-[8px] text-brand-light font-bold">PEPINILLOS CRUNCH</div>
+                            <div id="visual-bacon" class="hidden w-46 h-4 bg-red-950 border-y border-amber-900 rounded-full relative z-22 flex items-center justify-center text-[8px] text-brand-light font-bold">TOCINO MEGA CRUJIENTE</div>
+                            <div id="visual-onion" class="hidden w-42 h-3 bg-amber-900 rounded-full relative z-21 flex items-center justify-center text-[8px] text-brand-light font-bold">CEBOLLA CARAMELIZADA</div>
+
+                            <!-- Cheese 1 -->
+                            <div id="visual-cheese-1" class="w-46 h-4 bg-yellow-400 rounded-full transform rotate-1 relative z-20 flex items-center justify-center text-[8px] text-yellow-900 font-extrabold">QUESO FUNDIDO</div>
+
+                            <!-- Patties Layers (Dynamic based on selected) -->
+                            <div id="visual-patties-container" class="w-full flex flex-col items-center space-y-[-18px]">
+                                <!-- Patty 1 -->
+                                <div class="w-48 h-8 bg-amber-950 rounded-lg border-2 border-amber-900 shadow-md relative z-10 flex items-center justify-center text-[9px] text-brand-light font-black tracking-wider">SMASH PATTY CRUJIENTE</div>
+                            </div>
+
+                            <!-- Bottom Bun -->
+                            <div class="w-46 h-10 bg-amber-600 rounded-b-xl border-t-2 border-amber-700 flex items-center justify-center text-amber-900 font-extrabold text-[10px] tracking-widest relative z-0">
+                                PAN BASE TOSTADO
+                            </div>
+                        </div>
+
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- TESTIMONIALS SECTION -->
+    <section class="py-20 bg-brand-dark">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-brand-orange font-bold uppercase tracking-widest text-sm">Reseñas de Adictos a la Smash</span>
+                <h2 class="text-3xl sm:text-5xl font-black mt-2 text-brand-light">¿QUÉ DICEN NUESTROS CLIENTES?</h2>
+                <div class="w-24 h-1.5 bg-brand-orange mx-auto mt-4 rounded-full"></div>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                <!-- Testimonial 1 -->
+                <div class="bg-brand-black p-8 rounded-2xl border border-brand-gray relative flex flex-col justify-between">
+                    <p class="text-gray-400 italic mb-6">
+                        "¡He probado smashburgers en todo el país y las de Crisp & Smash no tienen rival! Los bordes son tan delgados y crujientes que parecen encaje de puro sabor. Espectaculares."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-gray flex items-center justify-center text-brand-orange font-bold text-lg border border-brand-orange/30">
+                            JP
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-light">Juan Pablo Ruiz</h4>
+                            <p class="text-xs text-brand-yellow">Crítico de Comida Independiente</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 2 -->
+                <div class="bg-brand-black p-8 rounded-2xl border border-brand-gray relative flex flex-col justify-between">
+                    <p class="text-gray-400 italic mb-6">
+                        "El Combo Doble tiene un precio genial y las papas fritas rústicas tienen un sazonado increíble. Además el sistema para pedir por la web te manda directo a WhatsApp muy fácil."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-gray flex items-center justify-center text-brand-orange font-bold text-lg border border-brand-orange/30">
+                            AM
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-light">Andrea Mendoza</h4>
+                            <p class="text-xs text-brand-yellow">Cliente Frecuente</p>
+                        </div>
+                    </div>
+                </div>
+                <!-- Testimonial 3 -->
+                <div class="bg-brand-black p-8 rounded-2xl border border-brand-gray relative flex flex-col justify-between">
+                    <p class="text-gray-400 italic mb-6">
+                        "La hamburguesa trufada te vuela la cabeza. Poder personalizar mi propia hamburguesa en la web con el creador interactivo me pareció genial y muy divertido. 10 de 10."
+                    </p>
+                    <div class="flex items-center gap-4">
+                        <div class="w-12 h-12 rounded-full bg-brand-gray flex items-center justify-center text-brand-orange font-bold text-lg border border-brand-orange/30">
+                            CG
+                        </div>
+                        <div>
+                            <h4 class="font-bold text-brand-light">Carlos Gómez</h4>
+                            <p class="text-xs text-brand-yellow">Entusiasta de las Hamburguesas</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- CONTACT, LOCATION & HOURS -->
+    <section class="py-20 bg-brand-black relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 lg:grid-cols-2 gap-12 items-stretch">
+                <!-- Contact Details -->
+                <div class="bg-brand-dark p-8 sm:p-12 rounded-3xl border border-brand-gray flex flex-col justify-between space-y-8">
+                    <div>
+                        <span class="text-brand-orange font-bold uppercase tracking-widest text-xs sm:text-sm block mb-1">Encuéntranos / Pide</span>
+                        <h2 class="text-3xl sm:text-4xl font-black text-brand-light">ESTAMOS LISTOS PARA SMASHEAR</h2>
+                        <p class="text-gray-400 mt-2">Visítanos en nuestra sucursal principal o solicita tu delivery directo a domicilio.</p>
+                    </div>
+
+                    <!-- Details -->
+                    <div class="space-y-4">
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center text-lg shrink-0 mt-1">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-light text-base sm:text-lg">Dirección Central</h4>
+                                <p class="text-sm text-gray-400">Av. de los Creadores 1024, Distrito Gourmet</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-yellow/10 text-brand-yellow flex items-center justify-center text-lg shrink-0 mt-1">
+                                <i class="fa-solid fa-clock"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-light text-base sm:text-lg">Horarios de Apertura</h4>
+                                <p class="text-sm text-gray-400">Lun - Jue: 12:00 PM - 11:00 PM</p>
+                                <p class="text-sm text-gray-400">Vie - Dom: 12:00 PM - 01:00 AM</p>
+                            </div>
+                        </div>
+
+                        <div class="flex items-start gap-4">
+                            <div class="w-10 h-10 rounded-lg bg-brand-orange/10 text-brand-orange flex items-center justify-center text-lg shrink-0 mt-1">
+                                <i class="fa-solid fa-phone"></i>
+                            </div>
+                            <div>
+                                <h4 class="font-bold text-brand-light text-base sm:text-lg">Delivery Express / WhatsApp</h4>
+                                <p class="text-sm text-gray-400">+1 (555) 019-2834</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Social Icons -->
+                    <div class="flex gap-4 pt-4 border-t border-brand-gray/50">
+                        <a href="#" class="w-11 h-11 rounded-xl bg-brand-black hover:bg-brand-orange hover:text-brand-light flex items-center justify-center text-brand-light transition-all border border-brand-gray">
+                            <i class="fa-brands fa-instagram text-lg"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl bg-brand-black hover:bg-brand-orange hover:text-brand-light flex items-center justify-center text-brand-light transition-all border border-brand-gray">
+                            <i class="fa-brands fa-facebook text-lg"></i>
+                        </a>
+                        <a href="#" class="w-11 h-11 rounded-xl bg-brand-black hover:bg-brand-orange hover:text-brand-light flex items-center justify-center text-brand-light transition-all border border-brand-gray">
+                            <i class="fa-brands fa-tiktok text-lg"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Live Map Mockup or Contact form -->
+                <div class="bg-brand-dark p-8 rounded-3xl border border-brand-gray flex flex-col justify-between">
+                    <div>
+                        <h3 class="text-2xl font-bold text-brand-light mb-4">¿Preguntas, sugerencias, eventos?</h3>
+                        <p class="text-gray-400 text-sm mb-6">Escríbenos directamente y te responderemos en minutos.</p>
+                    </div>
+                    <form onsubmit="handleFormSubmit(event)" class="space-y-4">
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Nombre Completo</label>
+                            <input type="text" required class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors" placeholder="Ej: Matías Pérez">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Correo Electrónico</label>
+                            <input type="email" required class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors" placeholder="Ej: matias@email.com">
+                        </div>
+                        <div>
+                            <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Mensaje</label>
+                            <textarea required rows="4" class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors resize-none" placeholder="¿Cómo te podemos ayudar hoy?"></textarea>
+                        </div>
+                        <button type="submit" class="w-full bg-brand-yellow hover:bg-brand-yellow/90 text-brand-black font-black py-3.5 rounded-xl transition-all uppercase tracking-wider text-sm flex items-center justify-center gap-2">
+                            <i class="fa-solid fa-paper-plane"></i> Enviar Mensaje
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="bg-brand-black border-t border-brand-gray/50 py-12">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex flex-col md:flex-row items-center justify-between gap-6">
+                <!-- Logo & brand -->
+                <div class="flex items-center gap-2">
+                    <div class="bg-brand-orange text-brand-black p-2 rounded-lg font-black text-xl flex items-center justify-center">
+                        <i class="fa-solid fa-burger"></i>
+                    </div>
+                    <span class="text-xl font-black tracking-wider text-brand-light">
+                        CRISP<span class="text-brand-yellow">&</span>SMASH
+                    </span>
+                </div>
+                <!-- Links -->
+                <div class="flex flex-wrap justify-center gap-6 text-sm text-gray-400 font-semibold">
+                    <a href="#inicio" class="hover:text-brand-light">Inicio</a>
+                    <a href="#metodo" class="hover:text-brand-light">El Secreto</a>
+                    <a href="#menu" class="hover:text-brand-light">Menú</a>
+                    <a href="#combos" class="hover:text-brand-light">Combos</a>
+                    <a href="#creador" class="hover:text-brand-light">Diseñador</a>
+                </div>
+                <!-- Copy -->
+                <div class="text-xs text-gray-500 text-center md:text-right">
+                    <p>&copy; 2026 CRISP & SMASH. Todos los derechos reservados.</p>
+                    <p class="mt-1">Hecho con amor y mucha mantequilla por hamburgueseros reales.</p>
+                </div>
+            </div>
+        </div>
+    </footer>
+
+    <!-- INTERACTIVE SLIDE-OVER CART PANEL -->
+    <div id="cart-panel" class="fixed inset-y-0 right-0 z-50 w-full sm:max-w-md bg-brand-dark shadow-2xl border-l border-brand-gray transform translate-x-full transition-transform duration-300 flex flex-col justify-between">
+        
+        <!-- Cart Header -->
+        <div class="p-6 border-b border-brand-gray flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <i class="fa-solid fa-shopping-basket text-brand-yellow text-xl"></i>
+                <h3 class="text-lg font-bold text-brand-light">Tu Smash Pedido</h3>
+            </div>
+            <button onclick="toggleCart()" class="text-brand-light hover:text-brand-orange transition-colors">
+                <i class="fa-solid fa-xmark text-2xl"></i>
+            </button>
+        </div>
+
+        <!-- Cart Items List -->
+        <div id="cart-items" class="flex-1 overflow-y-auto p-6 space-y-4">
+            <!-- Dynamically populated -->
+            <div id="empty-cart-message" class="text-center py-12 text-gray-500 space-y-4">
+                <i class="fa-solid fa-burger text-5xl text-brand-gray"></i>
+                <p class="text-sm">¿Todavía no has smasheado nada? ¡Agrega algo del menú!</p>
+            </div>
+        </div>
+
+        <!-- Cart Footer -->
+        <div class="p-6 border-t border-brand-gray bg-brand-black space-y-4">
+            <div class="space-y-1.5">
+                <div class="flex justify-between text-sm text-gray-400">
+                    <span>Subtotal</span>
+                    <span id="cart-subtotal">$0.00</span>
+                </div>
+                <div class="flex justify-between text-sm text-gray-400">
+                    <span>Envío</span>
+                    <span id="cart-delivery" class="text-brand-yellow font-semibold">GRATIS</span>
+                </div>
+                <div class="flex justify-between text-lg font-black text-brand-light border-t border-brand-gray/50 pt-2">
+                    <span>Total</span>
+                    <span id="cart-total" class="text-brand-yellow">$0.00</span>
+                </div>
+            </div>
+
+            <button onclick="openCheckoutModal()" class="w-full bg-brand-orange hover:bg-brand-orangeHover text-brand-light font-black py-4 rounded-xl text-center uppercase tracking-wider transition-all transform hover:scale-[1.02] shadow-lg shadow-brand-orange/20 flex items-center justify-center gap-2">
+                <i class="fa-solid fa-check"></i> Proceder al Pedido
+            </button>
+        </div>
+    </div>
+
+    <!-- CART SIDEBAR BLUR OVERLAY -->
+    <div id="cart-overlay" onclick="toggleCart()" class="fixed inset-0 z-40 bg-brand-black/60 backdrop-blur-sm hidden transition-opacity duration-300"></div>
+
+    <!-- CUSTOM NOTIFICATION BANNER / TOAST -->
+    <div id="toast-notification" class="fixed bottom-6 left-6 z-50 bg-brand-yellow text-brand-black font-bold px-6 py-4 rounded-xl shadow-2xl border-2 border-brand-light/20 flex items-center gap-3 transform translate-y-24 opacity-0 transition-all duration-300">
+        <i class="fa-solid fa-circle-check text-xl"></i>
+        <span id="toast-message">Producto añadido al carrito</span>
+    </div>
+
+    <!-- CHECKOUT MODAL -->
+    <div id="checkout-modal" class="fixed inset-0 z-50 flex items-center justify-center bg-brand-black/80 backdrop-blur-sm hidden p-4">
+        <div class="bg-brand-dark w-full max-w-lg rounded-3xl border border-brand-gray p-6 sm:p-8 space-y-6 max-h-[90vh] overflow-y-auto">
+            <div class="flex justify-between items-center">
+                <h3 class="text-2xl font-black text-brand-light">DETALLES DEL ENVÍO</h3>
+                <button onclick="closeCheckoutModal()" class="text-brand-light hover:text-brand-orange">
+                    <i class="fa-solid fa-xmark text-xl"></i>
+                </button>
+            </div>
+            
+            <form onsubmit="finalizeOrder(event)" class="space-y-4">
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Nombre de contacto</label>
+                    <input id="checkout-name" type="text" required class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors" placeholder="Ej: Sofia Silva">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Número de Teléfono</label>
+                    <input id="checkout-phone" type="tel" required class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors" placeholder="Ej: +1 555-123-4567">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Dirección de Entrega</label>
+                    <input id="checkout-address" type="text" required class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors" placeholder="Ej: Calle 5, Apto 4B, Sector Centro">
+                </div>
+                <div>
+                    <label class="block text-xs font-bold uppercase text-gray-400 mb-1">Método de Pago</label>
+                    <select id="checkout-payment" class="w-full bg-brand-black border border-brand-gray rounded-xl px-4 py-3 text-sm text-brand-light focus:outline-none focus:border-brand-orange transition-colors">
+                        <option value="efectivo">Efectivo contra entrega</option>
+                        <option value="tarjeta">Pago Móvil / Tarjeta (en el sitio)</option>
+                        <option value="transferencia">Transferencia Bancaria directa</option>
+                    </select>
+                </div>
+
+                <div class="bg-brand-black p-4 rounded-2xl border border-brand-gray/50 space-y-2">
+                    <div class="flex justify-between text-xs text-gray-400">
+                        <span>Total a pagar</span>
+                        <span id="modal-checkout-total" class="text-brand-yellow font-bold text-sm">$0.00</span>
+                    </div>
+                </div>
+
+                <button type="submit" class="w-full bg-brand-yellow hover:bg-brand-yellow/90 text-brand-black font-black py-4 rounded-xl text-center uppercase tracking-wider transition-all flex items-center justify-center gap-2 text-sm">
+                    <i class="fa-brands fa-whatsapp text-lg"></i> Confirmar y Enviar vía WhatsApp
+                </button>
+            </form>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Database arrays
+        const BURGERS_DB = [
+            {
+                id: 'b1',
+                name: 'La Clásica Smash',
+                description: 'Doble smash patty (200g) de Angus, doble queso cheddar fundido, pepinillos crujientes caseros, cebolla brunoise y nuestra mítica salsa Crisp.',
+                price: 8.99,
+                badge: 'Más Vendida',
+                image: 'https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 'b2',
+                name: 'Bacon Crunch Smash',
+                description: 'Doble smash patty de Angus, doble cheddar, tocino ahumado mega crujiente caramelizado y salsa barbacoa ahumada artesanal.',
+                price: 9.99,
+                badge: 'Sabor Intenso',
+                image: 'https://images.unsplash.com/photo-1553979459-d2229ba7433b?auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 'b3',
+                name: 'La Trufada Real',
+                description: 'Doble smash patty de Angus, queso provolone, champiñones portobello salteados a las finas hierbas y deliciosa mayonesa de trufa negra.',
+                price: 10.99,
+                badge: 'Gourmet',
+                image: 'https://images.unsplash.com/photo-1586190848861-99aa4a171e90?auto=format&fit=crop&w=500&q=80'
+            },
+            {
+                id: 'b4',
+                name: 'Hot & Smashed',
+                description: 'Doble smash patty, queso pepper jack fundido, jalapeños encurtidos en casa, cebolla crujiente y salsa Spicy-Sriracha.',
+                price: 9.49,
+                badge: 'Picante Mediano',
+                image: 'https://images.unsplash.com/photo-1525059696034-4967a8e1dca2?auto=format&fit=crop&w=500&q=80'
+            }
+        ];
+
+        const COMBOS_DB = [
+            {
+                id: 'c1',
+                name: 'Combo Solo Smash',
+                description: 'Cualquier Smash individual + Papas Fritas Medianas rústicas + Refresco helado a elección.',
+                price: 12.49,
+                badge: 'Popular',
+                image: 'https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'c2',
+                name: 'Combo Súper Doble',
+                description: 'Dos Smash Burgers a elección + Porción gigante de Papas Fritas para compartir + 2 Bebidas frías.',
+                price: 22.99,
+                badge: 'Para Compartir',
+                image: 'https://images.unsplash.com/photo-1606755962773-d324e0a13086?auto=format&fit=crop&w=600&q=80'
+            },
+            {
+                id: 'c3',
+                name: 'Smash Party Pack',
+                description: '4 Smash Burgers clásicas o bacon + 2 Porciones grandes de Papas + 1 Aros de Cebolla crujientes + 4 Bebidas.',
+                price: 39.99,
+                badge: 'Mega Fiesta',
+                image: 'https://images.unsplash.com/photo-1550547660-d9450f859349?auto=format&fit=crop&w=600&q=80'
+            }
+        ];
+
+        // State Management
+        let cart = [];
+        let builderPatties = 1;
+
+        // On DOM Load
+        document.addEventListener('DOMContentLoaded', () => {
+            renderMenu();
+            renderCombos();
+            updateBuilderVisuals();
+
+            // Mobile menu toggling
+            const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+            const mobileMenu = document.getElementById('mobile-menu');
+            const mobileMenuClose = document.getElementById('mobile-menu-close');
+
+            mobileMenuBtn.addEventListener('click', () => {
+                mobileMenu.classList.remove('translate-x-full');
+            });
+
+            mobileMenuClose.addEventListener('click', () => {
+                mobileMenu.classList.add('translate-x-full');
+            });
+        });
+
+        function closeMobileMenu() {
+            document.getElementById('mobile-menu').classList.add('translate-x-full');
+        }
+
+        // Render Menu Burgers
+        function renderMenu() {
+            const container = document.getElementById('burgers-container');
+            container.innerHTML = BURGERS_DB.map(burger => `
+                <div class="bg-brand-dark rounded-2xl border border-brand-gray overflow-hidden hover:border-brand-yellow/50 transition-all flex flex-col justify-between group">
+                    <div class="relative overflow-hidden aspect-video">
+                        <img 
+                            src="${burger.image}" 
+                            alt="${burger.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://images.unsplash.com/photo-1568901346375-23c9450c58cd?auto=format&fit=crop&w=500&q=80'"
+                        >
+                        <span class="absolute top-3 left-3 bg-brand-orange text-brand-light text-[10px] font-black uppercase px-2.5 py-1 rounded-md tracking-wider">
+                            ${burger.badge}
+                        </span>
+                    </div>
+                    <div class="p-6 flex-1 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-xl font-bold text-brand-light mb-2 group-hover:text-brand-orange transition-colors">${burger.name}</h3>
+                            <p class="text-gray-400 text-xs sm:text-sm mb-4 leading-relaxed line-clamp-3">${burger.description}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-brand-gray/50 mt-auto">
+                            <span class="text-2xl font-black text-brand-yellow">$${burger.price.toFixed(2)}</span>
+                            <button onclick="addToCart('${burger.id}', 'burger')" class="bg-brand-orange hover:bg-brand-orangeHover text-brand-light p-2.5 rounded-xl transition-all hover:scale-110 shadow-md shadow-brand-orange/10 flex items-center justify-center">
+                                <i class="fa-solid fa-cart-plus text-lg"></i>
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Render Combos
+        function renderCombos() {
+            const container = document.getElementById('combos-container');
+            container.innerHTML = COMBOS_DB.map(combo => `
+                <div class="bg-brand-black rounded-3xl border border-brand-gray overflow-hidden hover:border-brand-orange/50 transition-all flex flex-col lg:flex-row group">
+                    <div class="lg:w-2/5 relative overflow-hidden aspect-video lg:aspect-auto">
+                        <img 
+                            src="${combo.image}" 
+                            alt="${combo.name}" 
+                            class="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                            onerror="this.src='https://images.unsplash.com/photo-1594212699903-ec8a3eca50f5?auto=format&fit=crop&w=600&q=80'"
+                        >
+                        <span class="absolute top-4 left-4 bg-brand-yellow text-brand-black text-[10px] font-black uppercase px-3 py-1.5 rounded-full tracking-widest">
+                            ${combo.badge}
+                        </span>
+                    </div>
+                    <div class="p-6 lg:w-3/5 flex flex-col justify-between">
+                        <div>
+                            <h3 class="text-2xl font-extrabold text-brand-light mb-2 group-hover:text-brand-orange transition-colors">${combo.name}</h3>
+                            <p class="text-gray-400 text-sm mb-6 leading-relaxed">${combo.description}</p>
+                        </div>
+                        <div class="flex items-center justify-between pt-4 border-t border-brand-gray/50">
+                            <div>
+                                <span class="text-xs text-gray-500 block uppercase">Combo especial</span>
+                                <span class="text-3xl font-black text-brand-yellow">$${combo.price.toFixed(2)}</span>
+                            </div>
+                            <button onclick="addToCart('${combo.id}', 'combo')" class="bg-brand-orange hover:bg-brand-orangeHover text-brand-light font-bold px-6 py-3 rounded-xl transition-all transform hover:scale-105 flex items-center gap-2 shadow-lg shadow-brand-orange/20">
+                                <i class="fa-solid fa-cart-plus"></i> Agregar combo
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            `).join('');
+        }
+
+        // Plate Smash Sim
+        function simulateSmash() {
+            const press = document.getElementById('smash-press');
+            const meat = document.getElementById('interactive-meat');
+            const meatText = document.getElementById('meat-text');
+
+            // Sound alternative (UI feedback via animations)
+            press.style.opacity = '1';
+            press.style.transform = 'translateY(120px)';
+
+            setTimeout(() => {
+                // Meat flattened
+                meat.style.width = '190px';
+                meat.style.height = '60px';
+                meat.style.backgroundColor = '#451a03'; // deeper cooked color
+                meat.style.borderColor = '#ea580c'; // fiery crispy border glow
+                meatText.innerText = '¡SMASHED! Crujiente y Caramelizado';
+                meatText.style.color = '#ffc72c';
+                
+                // Trigger Toast
+                showToast("¡CRISP! Reacción Maillard Completa. ¡Glow sabor umami!");
+            }, 250);
+
+            setTimeout(() => {
+                // Press back up
+                press.style.transform = 'translateY(0px)';
+                press.style.opacity = '0';
+            }, 600);
+
+            // Reset after some seconds
+            setTimeout(() => {
+                meat.style.width = '120px';
+                meat.style.height = '120px';
+                meat.style.backgroundColor = '#451a03';
+                meat.style.borderColor = '#78350f';
+                meatText.innerText = 'Carne Fresca Angus (Bola)';
+                meatText.style.color = '#F4F4F4';
+            }, 4000);
+        }
+
+        // Interactive Builder Logic
+        function setBuilderPatties(count) {
+            builderPatties = count;
+            
+            // Highlight button
+            document.querySelectorAll('.builder-patty-btn').forEach(btn => {
+                btn.classList.remove('border-brand-orange', 'bg-brand-orange', 'text-brand-light');
+                btn.classList.add('border-brand-gray', 'text-gray-400');
+            });
+
+            const activeBtn = document.getElementById(`patty-${count}`);
+            activeBtn.classList.remove('border-brand-gray', 'text-gray-400');
+            activeBtn.classList.add('border-brand-orange', 'bg-brand-orange', 'text-brand-light');
+
+            updateBuilderVisuals();
+        }
+
+        function updateBuilderVisuals() {
+            let basePrice = 5.99; // base bun + initial system
+            
+            // Patties calculations
+            const pattiesContainer = document.getElementById('visual-patties-container');
+            pattiesContainer.innerHTML = '';
+            
+            for(let i = 0; i < builderPatties; i++) {
+                basePrice += 1.50; // $1.50 per patty
+                pattiesContainer.innerHTML += `
+                    <div class="w-48 h-8 bg-amber-950 rounded-lg border-2 border-amber-900 shadow-md relative z-10 flex items-center justify-center text-[9px] text-brand-light font-black tracking-wider">
+                        SMASH PATTY CRUJIENTE
+                    </div>
+                `;
+            }
+
+            // Cheese calculations
+            const cheeseVal = document.querySelector('input[name="builder-cheese"]:checked').value;
+            const visualCheese = document.getElementById('visual-cheese-1');
+            
+            if(cheeseVal !== 'none') {
+                basePrice += 0.50;
+                visualCheese.classList.remove('hidden');
+                visualCheese.innerText = cheeseVal === 'cheddar' ? 'QUESO CHEDDAR FUNDIDO' : 'QUESO PROVOLONE FUNDIDO';
+                visualCheese.style.backgroundColor = cheeseVal === 'cheddar' ? '#fbbf24' : '#fef08a';
+                visualCheese.style.color = cheeseVal === 'cheddar' ? '#78350f' : '#451a03';
+            } else {
+                visualCheese.classList.add('hidden');
+            }
+
+            // Toppings calculations
+            const toppings = [
+                { id: 'top-bacon', visualId: 'visual-bacon', price: 1.50 },
+                { id: 'top-onion', visualId: 'visual-onion', price: 0.50 },
+                { id: 'top-pickles', visualId: 'visual-pickles', price: 0.50 },
+                { id: 'top-jalapeno', visualId: 'visual-jalapeno', price: 0.70 },
+                { id: 'top-egg', visualId: 'visual-egg', price: 1.00 }
+            ];
+
+            toppings.forEach(top => {
+                const isChecked = document.getElementById(top.id).checked;
+                const visualEl = document.getElementById(top.visualId);
+                
+                if (isChecked) {
+                    basePrice += top.price;
+                    visualEl.classList.remove('hidden');
+                } else {
+                    visualEl.classList.add('hidden');
+                }
+            });
+
+            // Update displayed price
+            document.getElementById('builder-price').innerText = basePrice.toFixed(2);
+        }
+
+        // Cart Actions
+        function toggleCart() {
+            const panel = document.getElementById('cart-panel');
+            const overlay = document.getElementById('cart-overlay');
+            
+            if (panel.classList.contains('translate-x-full')) {
+                panel.classList.remove('translate-x-full');
+                overlay.classList.remove('hidden');
+            } else {
+                panel.classList.add('translate-x-full');
+                overlay.classList.add('hidden');
+            }
+        }
+
+        function addToCart(id, type) {
+            let item;
+            if (type === 'burger') {
+                item = BURGERS_DB.find(b => b.id === id);
+            } else if (type === 'combo') {
+                item = COMBOS_DB.find(c => c.id === id);
+            }
+
+            if (!item) return;
+
+            // Check if already in cart
+            const existingItem = cart.find(c => c.id === id && !c.custom);
+            if (existingItem) {
+                existingItem.quantity += 1;
+            } else {
+                cart.push({
+                    id: item.id,
+                    name: item.name,
+                    price: item.price,
+                    quantity: 1,
+                    custom: false
+                });
+            }
+
+            updateCartUI();
+            showToast(`"${item.name}" añadido al pedido`);
+        }
+
+        // Add custom builder burger to cart
+        function addBuilderBurgerToCart() {
+            const cheeseVal = document.querySelector('input[name="builder-cheese"]:checked').value;
+            const toppingsList = [];
+            
+            if (document.getElementById('top-bacon').checked) toppingsList.push('Tocino');
+            if (document.getElementById('top-onion').checked) toppingsList.push('Cebolla Grill');
+            if (document.getElementById('top-pickles').checked) toppingsList.push('Pepinillos');
+            if (document.getElementById('top-jalapeno').checked) toppingsList.push('Jalapeños');
+            if (document.getElementById('top-egg').checked) toppingsList.push('Huevo frito');
+
+            const cheeseText = cheeseVal === 'none' ? 'Sin queso' : (cheeseVal === 'cheddar' ? 'Cheddar' : 'Provolone');
+            const customDescription = `Smashed x${builderPatties} | ${cheeseText} | ${toppingsList.length > 0 ? toppingsList.join(', ') : 'Sin Extras'}`;
+            const price = parseFloat(document.getElementById('builder-price').innerText);
+
+            cart.push({
+                id: 'custom-' + Date.now(),
+                name: `Smash Custom (${builderPatties} Carnes)`,
+                description: customDescription,
+                price: price,
+                quantity: 1,
+                custom: true
+            });
+
+            updateCartUI();
+            toggleCart(); // open cart slide-over
+            showToast("¡Hamburguesa personalizada añadida al carrito!");
+        }
+
+        function changeQuantity(id, change) {
+            const item = cart.find(c => c.id === id);
+            if (!item) return;
+
+            item.quantity += change;
+            if (item.quantity <= 0) {
+                cart = cart.filter(c => c.id !== id);
+            }
+
+            updateCartUI();
+        }
+
+        function updateCartUI() {
+            const itemsContainer = document.getElementById('cart-items');
+            const emptyMsg = document.getElementById('empty-cart-message');
+            const countBadge = document.getElementById('cart-count');
+            
+            // Calc totals
+            let totalCount = 0;
+            let subtotal = 0;
+
+            if (cart.length === 0) {
+                emptyMsg.classList.remove('hidden');
+                itemsContainer.innerHTML = '';
+                itemsContainer.appendChild(emptyMsg);
+            } else {
+                emptyMsg.classList.add('hidden');
+                
+                itemsContainer.innerHTML = cart.map(item => {
+                    totalCount += item.quantity;
+                    subtotal += item.price * item.quantity;
+                    
+                    return `
+                        <div class="bg-brand-black p-4 rounded-xl border border-brand-gray flex justify-between items-center gap-4">
+                            <div class="flex-1">
+                                <h4 class="font-bold text-brand-light text-sm sm:text-base">${item.name}</h4>
+                                ${item.custom ? `<p class="text-[10px] text-brand-yellow font-semibold mt-0.5 leading-tight">${item.description}</p>` : ''}
+                                <span class="text-brand-orange font-bold text-sm block mt-1">$${(item.price * item.quantity).toFixed(2)}</span>
+                            </div>
+                            <div class="flex items-center gap-2.5 bg-brand-gray rounded-lg p-1.5 border border-brand-gray/55">
+                                <button onclick="changeQuantity('${item.id}', -1)" class="w-6 h-6 flex items-center justify-center text-xs font-bold bg-brand-black hover:bg-brand-orange text-brand-light rounded transition-colors">-</button>
+                                <span class="text-xs font-bold text-brand-light px-1">${item.quantity}</span>
+                                <button onclick="changeQuantity('${item.id}', 1)" class="w-6 h-6 flex items-center justify-center text-xs font-bold bg-brand-black hover:bg-brand-orange text-brand-light rounded transition-colors">+</button>
+                            </div>
+                        </div>
+                    `;
+                }).join('');
+            }
+
+            // Update DOM pricing text
+            countBadge.innerText = totalCount;
+            document.getElementById('cart-subtotal').innerText = `$${subtotal.toFixed(2)}`;
+            document.getElementById('cart-total').innerText = `$${subtotal.toFixed(2)}`;
+        }
+
+        // Toast feedback system
+        function showToast(message) {
+            const toast = document.getElementById('toast-notification');
+            const toastMsg = document.getElementById('toast-message');
+            
+            toastMsg.innerText = message;
+            toast.classList.remove('translate-y-24', 'opacity-0');
+            toast.classList.add('translate-y-0', 'opacity-100');
+
+            setTimeout(() => {
+                toast.classList.remove('translate-y-0', 'opacity-100');
+                toast.classList.add('translate-y-24', 'opacity-0');
+            }, 3000);
+        }
+
+        // Checkout & Simulated WhatsApp integration
+        function openCheckoutModal() {
+            if (cart.length === 0) {
+                showToast("¡Tu carrito está vacío!");
+                return;
+            }
+            
+            const total = document.getElementById('cart-total').innerText;
+            document.getElementById('modal-checkout-total').innerText = total;
+            document.getElementById('checkout-modal').classList.remove('hidden');
+        }
+
+        function closeCheckoutModal() {
+            document.getElementById('checkout-modal').classList.add('hidden');
+        }
+
+        function finalizeOrder(event) {
+            event.preventDefault();
+            
+            const name = document.getElementById('checkout-name').value;
+            const phone = document.getElementById('checkout-phone').value;
+            const address = document.getElementById('checkout-address').value;
+            const payment = document.getElementById('checkout-payment').value;
+            const total = document.getElementById('cart-total').innerText;
+
+            let orderDetailsText = "";
+            cart.forEach(item => {
+                orderDetailsText += `- ${item.quantity}x ${item.name} (${item.custom ? item.description : 'Individual'}) - $${(item.price * item.quantity).toFixed(2)}\n`;
+            });
+
+            const message = `*¡Hola CRISP & SMASH!* 🍔⚡\n` +
+                            `Me gustaría realizar un pedido de Smashburguers:\n\n` +
+                            `*Detalles del Pedido:*\n${orderDetailsText}\n` +
+                            `*Total:* ${total}\n\n` +
+                            `*Datos de Entrega:*\n` +
+                            `👤 *Nombre:* ${name}\n` +
+                            `📞 *Teléfono:* ${phone}\n` +
+                            `📍 *Dirección:* ${address}\n` +
+                            `💳 *Método de Pago:* ${payment}\n\n` +
+                            `*Enviado desde el Creador Web Crisp & Smash.*`;
+
+            // WhatsApp link builder
+            const encodedMessage = encodeURIComponent(message);
+            const whatsappUrl = `https://api.whatsapp.com/send?phone=15550192834&text=${encodedMessage}`;
+
+            // Clean state & close
+            cart = [];
+            updateCartUI();
+            closeCheckoutModal();
+            toggleCart();
+
+            // Open simulated whatsapp link in iframe/tab safely
+            window.open(whatsappUrl, '_blank');
+        }
+
+        // Contact Form Simple Handler
+        function handleFormSubmit(event) {
+            event.preventDefault();
+            showToast("¡Mensaje enviado con éxito! Te contactaremos pronto.");
+            event.target.reset();
+        }
+    </script>
+</body>
+</html>
